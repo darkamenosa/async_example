@@ -19,12 +19,21 @@ RUN apt-get update -qq && \
     apt-get install --no-install-recommends -y curl libjemalloc2 libvips sqlite3 && \
     rm -rf /var/lib/apt/lists /var/cache/apt/archives
 
-# Install JavaScript dependencies
-ARG NODE_VERSION=22.13.1
+# Install JavaScript runtime (prebuilt Node per-arch)
+ARG NODE_VERSION=25.0.0
+ARG TARGETARCH
 ENV PATH=/usr/local/node/bin:$PATH
-RUN curl -sL https://github.com/nodenv/node-build/archive/master.tar.gz | tar xz -C /tmp/ && \
-    /tmp/node-build-master/bin/node-build "${NODE_VERSION}" /usr/local/node && \
-    rm -rf /tmp/node-build-master
+RUN set -eux; \
+    case "${TARGETARCH}" in \
+      amd64) NODEARCH=x64 ;; \
+      arm64) NODEARCH=arm64 ;; \
+      *) echo "Unsupported TARGETARCH: ${TARGETARCH}" >&2; exit 1 ;; \
+    esac; \
+    mkdir -p /usr/local/node; \
+    curl -fsSL "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-${NODEARCH}.tar.xz" \
+      | tar -xJ -C /usr/local/node --strip-components=1; \
+    /usr/local/node/bin/node -v; \
+    /usr/local/node/bin/npm -v
 
 # Set production environment
 ENV RAILS_ENV="production" \
@@ -46,10 +55,8 @@ RUN bundle install && \
     rm -rf ~/.bundle/ "${BUNDLE_PATH}"/ruby/*/cache "${BUNDLE_PATH}"/ruby/*/bundler/gems/*/.git && \
     bundle exec bootsnap precompile --gemfile
 
-# Install node modules
-COPY package.json package-lock.json ./
-RUN npm ci && \
-    rm -rf ~/.npm
+# Do not install node modules here; Vite Ruby will install them once during
+# assets:precompile. This avoids running npm twice.
 
 # Copy application code
 COPY . .
