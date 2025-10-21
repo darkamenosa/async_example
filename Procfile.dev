@@ -1,0 +1,4 @@
+
+web: bin/rails s
+vite: bin/vite dev
+jobs: bundle exec async-job-adapter-active_job-server
