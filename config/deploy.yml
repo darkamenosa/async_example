@@ -91,6 +91,7 @@ builder:
     image: tuyenhx/async_example-buildcache
     options: mode=max,image-manifest=true,oci-mediatypes=true
 
+  remote: ssh://root@46.224.21.86
   local: false
 
   # # Build image via remote server (useful for faster amd64 builds on arm64 computers)
