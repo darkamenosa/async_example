@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  job_id: MyString
+  status: MyString
+  percentage: 1
+  message: MyText
+  started_at: 2025-10-22 01:04:56
+  completed_at: 2025-10-22 01:04:56
+
+two:
+  job_id: MyString
+  status: MyString
+  percentage: 1
+  message: MyText
+  started_at: 2025-10-22 01:04:56
+  completed_at: 2025-10-22 01:04:56

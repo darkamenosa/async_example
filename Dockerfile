@@ -38,6 +38,9 @@ RUN apt-get update -qq && \
     apt-get purge -y --auto-remove xz-utils && \
     rm -rf /var/lib/apt/lists /var/cache/apt/archives
 
+# Ensure the Bundler version matches Gemfile.lock to avoid per-build upgrades.
+RUN gem install bundler -v 2.7.2 -N
+
 # Set production environment
 ENV RAILS_ENV="production" \
     BUNDLE_DEPLOYMENT="1" \

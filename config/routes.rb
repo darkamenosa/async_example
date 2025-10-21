@@ -1,7 +1,12 @@
 Rails.application.routes.draw do
-  mount ActionCable.server => '/cable'
+  mount ActionCable.server => "/cable"
 
-  get 'inertia-example', to: 'inertia_example#index'
+  # Home page with real-time job demo
+  root "home#index"
+  post "trigger_job", to: "home#trigger_job"
+  post "test_broadcast", to: "home#test_broadcast"
+
+  get "inertia-example", to: "inertia_example#index"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
