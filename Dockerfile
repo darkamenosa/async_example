@@ -23,17 +23,20 @@ RUN apt-get update -qq && \
 ARG NODE_VERSION=25.0.0
 ARG TARGETARCH
 ENV PATH=/usr/local/node/bin:$PATH
-RUN set -eux; \
+RUN apt-get update -qq && \
+    apt-get install --no-install-recommends -y xz-utils && \
     case "${TARGETARCH}" in \
       amd64) NODEARCH=x64 ;; \
       arm64) NODEARCH=arm64 ;; \
       *) echo "Unsupported TARGETARCH: ${TARGETARCH}" >&2; exit 1 ;; \
-    esac; \
-    mkdir -p /usr/local/node; \
-    curl -fsSL "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-${NODEARCH}.tar.xz" \
-      | tar -xJ -C /usr/local/node --strip-components=1; \
-    /usr/local/node/bin/node -v; \
-    /usr/local/node/bin/npm -v
+    esac && \
+    mkdir -p /usr/local/node && \
+    curl -fsSL "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-${NODEARCH}.tar.xz" | \
+      tar -xJ -C /usr/local/node --strip-components=1 && \
+    /usr/local/node/bin/node -v && \
+    /usr/local/node/bin/npm -v && \
+    apt-get purge -y --auto-remove xz-utils && \
+    rm -rf /var/lib/apt/lists /var/cache/apt/archives
 
 # Set production environment
 ENV RAILS_ENV="production" \
