@@ -9,8 +9,9 @@ Rails.application.configure do
   # Eager load code on boot for better performance and memory savings (ignored by Rake tasks).
   config.eager_load = true
 
-  # Full error reports are disabled.
-  config.consider_all_requests_local = false
+  # Full error reports are disabled by default. You can temporarily enable
+  # them in production by setting DEBUG_ERRORS=true in the environment.
+  config.consider_all_requests_local = ENV["DEBUG_ERRORS"] == "true"
 
   # Turn on fragment caching in view templates.
   config.action_controller.perform_caching = true
@@ -37,7 +38,8 @@ Rails.application.configure do
   config.log_tags = [ :request_id ]
   config.logger   = ActiveSupport::TaggedLogging.logger(STDOUT)
 
-  # Change to "debug" to log everything (including potentially personally-identifiable information!)
+  # Change to "debug" to log everything (including potentially personally-identifiable information!).
+  # Configure via RAILS_LOG_LEVEL env without code changes.
   config.log_level = ENV.fetch("RAILS_LOG_LEVEL", "info")
 
   # Prevent health checks from clogging up the logs.
