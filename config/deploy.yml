@@ -13,9 +13,7 @@ servers:
       - 46.224.21.86
     cmd: bin/vite ssr
     options:
-      init: true
       network-alias: vite_ssr
-      health-cmd: "date"
   job:
     hosts:
       - 46.224.21.86
@@ -70,7 +68,6 @@ aliases:
 # Recommended to change this to a mounted volume path that is backed up off server.
 volumes:
   - "async_example_storage:/rails/storage"
-  - "async_example_db:/rails/db"
 
 
 # Bridge fingerprinted assets, like JS and CSS, between versions to avoid
