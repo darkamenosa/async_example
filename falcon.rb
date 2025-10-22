@@ -2,8 +2,9 @@
 # frozen_string_literal: true
 
 require "falcon/environment/rack"
-# Load supervisor extensions used below (Environment, Supervised, MemoryMonitor):
-require "async/container/supervisor"
+# Load supervisor support via Falcon’s environment wrapper (pulls in async-container-supervisor):
+require "falcon/environment/supervisor"
+
 
 hostname = File.basename(__dir__)
 
@@ -23,22 +24,9 @@ service hostname do
       .parse("http://0.0.0.0:#{port}")
       .with(protocol: Async::HTTP::Protocol::HTTP11)
   end
-
-  include Async::Container::Supervisor::Supervised
 end
 
 
-# Define the supervisor service:
 service "supervisor" do
-  include Async::Container::Supervisor::Environment
-
-  monitors do
-    [
-      # Restart workers that exceed 500MB of memory:
-      Async::Container::Supervisor::MemoryMonitor.new(
-        interval: 10,  # Check every 10 seconds
-        limit: 1024 * 1024 * 500  # 500MB limit
-      )
-    ]
-  end
+  include Falcon::Environment::Supervisor
 end
