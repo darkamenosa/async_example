@@ -67,3 +67,5 @@ gem "async-cable", "~> 0.3.0"
 gem "redis", "~> 5.4"
 
 gem "falcon-rails", "~> 0.2.4"
+
+gem "async-container-supervisor", "~> 0.7.0"

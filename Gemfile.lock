@@ -504,6 +504,7 @@ PLATFORMS
 
 DEPENDENCIES
   async-cable (~> 0.3.0)
+  async-container-supervisor (~> 0.7.0)
   async-job-adapter-active_job (~> 0.18.3)
   async-job-processor-redis (~> 0.3.1)
   bootsnap
