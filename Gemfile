@@ -69,3 +69,15 @@ gem "redis", "~> 5.4"
 gem "falcon-rails", "~> 0.2.4"
 
 gem "async-container-supervisor", "~> 0.7.0"
+
+gem "traces", "~> 0.18.2"
+
+gem "traces-backend-datadog", "~> 0.8.0", require: false
+
+gem "traces-backend-open_telemetry", "~> 0.4.0", require: false
+
+gem "metrics", "~> 0.15.0"
+
+gem "metrics-backend-datadog", "~> 0.2.2", require: false
+
+gem "console-adapter-rails", "~> 0.4.1"

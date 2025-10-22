@@ -2,6 +2,8 @@
 # frozen_string_literal: true
 
 require "falcon/environment/rack"
+# Load supervisor extensions used below (Environment, Supervised, MemoryMonitor):
+require "async/container/supervisor"
 
 hostname = File.basename(__dir__)
 
