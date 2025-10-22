@@ -166,6 +166,10 @@ GEM
       fiber-annotation
       fiber-local (~> 1.1)
       json
+    console-adapter-rails (0.4.1)
+      console (~> 1.21)
+      fiber-storage (~> 1.0)
+      rails (>= 6.1)
     crass (1.0.6)
     date (3.4.1)
     debug (1.11.0)
@@ -190,6 +194,15 @@ GEM
       protocol-http (~> 0.31)
       protocol-rack (~> 0.7)
       samovar (~> 2.3)
+    falcon-rails (0.2.4)
+      async-cable
+      async-job-adapter-active_job
+      async-websocket
+      bake
+      console-adapter-rails
+      falcon
+      live
+      rails (>= 8.0)
     ffi (1.17.2-aarch64-linux-gnu)
     ffi (1.17.2-aarch64-linux-musl)
     ffi (1.17.2-arm-linux-gnu)
@@ -235,6 +248,10 @@ GEM
       zeitwerk (>= 2.6.18, < 3.0)
     language_server-protocol (3.17.0.5)
     lint_roller (1.1.0)
+    live (0.18.0)
+      async-websocket (~> 0.27)
+      protocol-websocket (~> 0.19)
+      xrb (~> 0.10)
     localhost (1.6.0)
     logger (1.7.0)
     loofah (2.24.1)
@@ -471,6 +488,7 @@ GEM
     websocket-extensions (0.1.5)
     xpath (3.2.0)
       nokogiri (~> 1.8)
+    xrb (0.11.2)
     zeitwerk (2.7.3)
 
 PLATFORMS
@@ -493,6 +511,7 @@ DEPENDENCIES
   capybara
   debug
   falcon (~> 0.52.4)
+  falcon-rails (~> 0.2.4)
   image_processing (~> 1.2)
   inertia_rails (~> 3.11)
   jbuilder

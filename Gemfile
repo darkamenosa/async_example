@@ -65,3 +65,5 @@ gem "async-job-adapter-active_job", "~> 0.18.3"
 gem "async-cable", "~> 0.3.0"
 
 gem "redis", "~> 5.4"
+
+gem "falcon-rails", "~> 0.2.4"
