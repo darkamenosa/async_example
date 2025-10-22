@@ -19,11 +19,11 @@ service hostname do
   port { ENV.fetch("PORT", 3000).to_i }
 
   # Default to HTTP/1.1 for compatibility with proxies:
-  # endpoint do
-  #   Async::HTTP::Endpoint
-  #     .parse("http://0.0.0.0:#{port}")
-  #     .with(protocol: Async::HTTP::Protocol::HTTP11)
-  # end
+  endpoint do
+    Async::HTTP::Endpoint
+      .parse("http://0.0.0.0:#{port}")
+      .with(protocol: Async::HTTP::Protocol::HTTP11)
+  end
 end
 
 
