@@ -13,6 +13,7 @@ servers:
       - 46.224.21.86
     cmd: bin/vite ssr
     options:
+      init: true
       network-alias: vite_ssr
       health-cmd: "date"
   job:
