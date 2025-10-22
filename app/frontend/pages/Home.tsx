@@ -131,7 +131,7 @@ export default function Home({ message, initial_reports = [] }: HomeProps) {
               {message}
             </h1>
             <p className="text-xl text-purple-200 mb-8">
-              Real-time background job processing with Action Cable + Redis
+              Hello Real-time background job processing with Action Cable + Redis
             </p>
 
             <Button
