@@ -37,12 +37,20 @@ export default function Home({ message, initial_reports = [] }: HomeProps) {
   const [isProcessing, setIsProcessing] = useState(false)
 
   // Helper function to safely format dates
+  // Using explicit locale and timezone to ensure server/client consistency
   const formatTime = (dateString?: string): string => {
     if (!dateString) return 'N/A'
     try {
       const date = new Date(dateString)
       if (isNaN(date.getTime())) return 'N/A'
-      return date.toLocaleTimeString()
+      // Use ISO string with explicit formatting to avoid SSR hydration mismatches
+      return date.toLocaleTimeString('en-US', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true,
+        timeZone: 'UTC' // Use UTC for consistency, or specify your server's timezone
+      })
     } catch {
       return 'N/A'
     }
