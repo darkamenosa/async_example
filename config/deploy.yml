@@ -78,18 +78,9 @@ asset_path: /rails/public/assets
 
 # Configure the image builder.
 builder:
-  # Build for the server's native architecture (aarch64 == arm64)
-  arch: arm64
-
-  # Build on the server to avoid QEMU and speed up esbuild/Vite
-  remote: ssh://root@46.224.21.86
-  local: false
-
-  # Enable a registry cache so apt/bundler layers can be reused across deploys.
-  cache:
-    type: registry
-    image: tuyenhx/async_example-buildcache-arm64
-    options: mode=max,image-manifest=true,oci-mediatypes=true
+  arch:
+    - amd64
+    - arm64
 
 
   # # Build image via remote server (useful for faster amd64 builds on arm64 computers)
