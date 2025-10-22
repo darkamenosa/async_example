@@ -103,6 +103,6 @@ accessories:
   redis:
     image: valkey/valkey:9
     host: 46.224.21.86
-    port: 6379
+    port: "127.0.0.1:6379:6379"
     directories:
       - redis_data:/data
