@@ -100,8 +100,8 @@ builder:
 # Use accessory services (secrets come from .kamal/secrets).
 accessories:
   redis:
-    image: redis:8.2.2
+    image: valkey/valkey:8
     host: 46.224.21.86
-    port: "127.0.0.1:6379:6379"
+    port: 6379
     directories:
       - redis_data:/data
