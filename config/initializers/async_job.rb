@@ -5,16 +5,14 @@ require "async/job/processor/inline"
 require "async/redis/endpoint"
 
 Rails.application.configure do
-  # Resolve Redis endpoint from REDIS_URL when present; fallback to localhost for dev/test.
-  redis_endpoint = if ENV["REDIS_URL"].present?
-    Async::Redis::Endpoint.parse(ENV["REDIS_URL"]) # e.g. redis://async_example-redis:6379/1
-  else
-    Async::Redis.local_endpoint
-  end
+  # Resolve Redis endpoint from REDIS_URL; fallback to localhost for dev/test.
+  redis_endpoint = Async::Redis::Endpoint.parse(
+    ENV.fetch("REDIS_URL") { "redis://localhost:6379/1" }
+  )
 
   config.async_job.define_queue "default" do
     enqueue Async::Job::Processor::Aggregate
-    # Important: pass endpoint so the job runner connects to the accessory container, not localhost.
+    # Ensure the job runner connects to the accessory container (or localhost in dev).
     dequeue Async::Job::Processor::Redis, endpoint: redis_endpoint
   end
 
