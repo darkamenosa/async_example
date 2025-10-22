@@ -4,7 +4,6 @@
 # This Dockerfile is designed for production, not development. Use with Kamal or build'n'run by hand:
 # docker build -t async_example .
 # docker run -d -p 80:80 -e RAILS_MASTER_KEY=<value from config/master.key> --name async_example async_example
-
 # For a containerized dev environment, see Dev Containers: https://guides.rubyonrails.org/getting_started_with_devcontainer.html
 
 # Make sure RUBY_VERSION matches the Ruby version in .ruby-version
@@ -83,6 +82,10 @@ FROM base
 COPY --from=build "${BUNDLE_PATH}" "${BUNDLE_PATH}"
 COPY --from=build /rails /rails
 
+# Make Falcon listen on port 80 inside the container, matching EXPOSE 80
+# and the kamal-proxy target.
+ENV PORT=80
+
 # Run and own only the runtime files as a non-root user for security
 RUN groupadd --system --gid 1000 rails && \
     useradd rails --uid 1000 --gid 1000 --create-home --shell /bin/bash && \
@@ -95,4 +98,3 @@ ENTRYPOINT ["/rails/bin/docker-entrypoint"]
 # Start server via Thruster by default, this can be overwritten at runtime
 EXPOSE 80
 CMD ["bundle", "exec", "./falcon.rb"]
-# CMD ["./bin/thrust", "./bin/rails", "server"]
