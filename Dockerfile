@@ -89,8 +89,6 @@ ENV PORT=80
 # Run and own only the runtime files as a non-root user for security
 RUN groupadd --system --gid 1000 rails && \
     useradd rails --uid 1000 --gid 1000 --create-home --shell /bin/bash && \
-    # Falcon's proxy socket defaults to /rails/application.ipc; ensure the app user can create it:
-    chown rails:rails /rails && \
     chown -R rails:rails db log storage tmp
 USER 1000:1000
 
