@@ -31,7 +31,7 @@ service "supervisor" do
   include Falcon::Environment::Supervisor
 
   # Place the supervisor control socket under tmp for safe write access.
-  def ipc_path
-    File.expand_path("tmp/supervisor.ipc", __dir__)
+  ipc_path do
+    File.expand_path("tmp/supervisor.ipc", root)
   end
 end
