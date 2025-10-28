@@ -68,7 +68,7 @@ gem "redis", "~> 5.4"
 
 gem "falcon-rails", "~> 0.2.4"
 
-gem "async-container-supervisor", "~> 0.7.0"
+gem "async-container-supervisor", "~> 0.8.0"
 
 gem "traces", "~> 0.18.2"
 
