@@ -80,4 +80,4 @@ gem "metrics", "~> 0.15.0"
 
 gem "metrics-backend-datadog", "~> 0.2.2", require: false
 
-gem "console-adapter-rails", "~> 0.4.1"
+gem "console-adapter-rails", "~> 0.5.1"
