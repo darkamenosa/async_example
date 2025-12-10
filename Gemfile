@@ -56,7 +56,7 @@ gem "inertia_rails", "~> 3.11"
 
 gem "vite_rails", "~> 3.0"
 
-gem "falcon", "~> 0.52.4"
+gem "falcon", "~> 0.53.0"
 
 gem "async-job-processor-redis", "~> 0.3.1"
 
